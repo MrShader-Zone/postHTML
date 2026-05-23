@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html lang="ro">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Jocuri Titularizare</title>
+<link href="../style.css" rel="stylesheet"/>
+
+</head>
+<body class="page-jocuri">
+<div class="container">
+<div class="box barem-top-hero">
+<div class="inner-box">
+<span class="barem-top-hero-title">Jocuri pentru Titularizare</span>
+</div>
+</div>
+<h1>Jocuri pentru Titularizare</h1>
+<div class="subtitle">
+      O pauză scurtă, dar utilă. Fiecare joc are multe întrebări în spate, dar la fiecare rundă primești doar 5 alese random.
+    </div>
+<div class="games-grid">
+<div class="game-card">
+<div class="game-title">Potrivire compozitor - operă</div>
+<div class="game-desc">Potrivește corect compozitorii cu lucrările lor reprezentative.</div>
+<button class="game-btn js-action" data-action="showGame" data-arg="matchGame">Pornește</button>
+</div>
+<div class="game-card">
+<div class="game-title">Quiz rapid</div>
+<div class="game-desc">5 întrebări random din teorie, istorie și didactică.</div>
+<button class="game-btn js-action" data-action="showGame" data-arg="quizGame">Pornește</button>
+</div>
+<div class="game-card">
+<div class="game-title">Adevărat / Fals</div>
+<div class="game-desc">Primești 5 afirmații random și alegi repede răspunsul corect.</div>
+<button class="game-btn js-action" data-action="showGame" data-arg="tfGame">Pornește</button>
+</div>
+<div class="game-card">
+<div class="game-title">Pune epocile în ordine</div>
+<div class="game-desc">Vezi 5 epoci și alegi poziția lor corectă în ordinea cronologică.</div>
+<button class="game-btn js-action" data-action="showGame" data-arg="orderGame">Pornește</button>
+</div>
+<div class="game-card">
+<div class="game-title">Puzzle: termen - definiție</div>
+<div class="game-desc">Potrivești termenul cu definiția corectă din 5 itemi random.</div>
+<button class="game-btn js-action" data-action="showGame" data-arg="termGame">Pornește</button>
+</div>
+<div class="game-card">
+<div class="game-title">Găsește intrusul</div>
+<div class="game-desc">Din 4 variante, una nu se potrivește cu celelalte. Joc ușor și rapid.</div>
+<button class="game-btn js-action" data-action="showGame" data-arg="oddGame">Pornește</button>
+</div>
+<div class="game-card">
+<div class="game-title">Spânzurătoarea muzicală</div>
+<div class="game-desc">Ghicirea unor termeni ușori din muzică, epoci și didactică.</div>
+<button class="game-btn js-action" data-action="showGame" data-arg="hangmanGame">Pornește</button>
+</div>
+<div class="game-card">
+<div class="game-title">Vânătoare de greșeli</div>
+<div class="game-desc">Primești un mini-text și alegi afirmația greșită strecurată în el.</div>
+<button class="game-btn js-action" data-action="showGame" data-arg="mistakeGame">Pornește</button>
+</div>
+<div class="game-card">
+<div class="game-title">Niveluri</div>
+<div class="game-desc">Alegi nivelul și primești 5 întrebări ușoare din categoria respectivă.</div>
+<button class="game-btn js-action" data-action="showGame" data-arg="levelGame">Pornește</button>
+</div>
+</div>
+<div class="play-area">
+<div id="defaultArea">
+<div class="play-title">Alege un joc</div>
+<div class="play-subtitle">
+          Toate jocurile sunt legate de materia pentru titularizare și se regenerează random la fiecare pornire.
+        </div>
+</div>
+<div class="hidden" id="matchGame">
+<div class="play-title">Potrivire compozitor - operă</div>
+<div class="play-subtitle">Alege pentru fiecare compozitor lucrarea corectă, apoi verifică.</div>
+<div class="match-grid" id="matchGrid"></div>
+<div class="action-row">
+<button class="game-btn js-action" data-action="checkMatchGame">Verifică</button>
+<button class="game-btn js-action" data-action="renderMatchGame">Refă</button>
+</div>
+<div class="result-box hidden" id="matchResult"></div>
+</div>
+<div class="hidden" id="quizGame">
+<div class="play-title">Quiz rapid</div>
+<div class="play-subtitle">Răspunde la 5 întrebări una câte una. La final vezi exact ce ai greșit.</div>
+<div class="score-line" id="quizStatus">Întrebarea 1 din 5</div>
+<div class="score-line" id="quizScore">Scor: 0</div>
+<div class="quiz-question" id="quizQuestion"></div>
+<div class="quiz-options" id="quizOptions"></div>
+<div class="result-box hidden" id="quizResult"></div>
+</div>
+<div class="hidden" id="tfGame">
+<div class="play-title">Adevărat / Fals muzical</div>
+<div class="play-subtitle">Citește afirmația și decide rapid dacă este adevărată sau falsă.</div>
+<div class="score-line" id="tfStatus">Afirmația 1 din 5</div>
+<div class="score-line" id="tfScore">Scor: 0</div>
+<div class="tf-statement" id="tfStatement"></div>
+<div class="tf-buttons" id="tfButtons">
+<button class="game-btn true-btn js-action" data-action="answerTF" data-arg="true">Adevărat</button>
+<button class="game-btn false-btn js-action" data-action="answerTF" data-arg="false">Fals</button>
+</div>
+<div class="result-box hidden" id="tfResult"></div>
+</div>
+<div class="hidden" id="orderGame">
+<div class="play-title">Pune epocile în ordine</div>
+<div class="play-subtitle">
+          Alege pentru fiecare epocă poziția corectă în ordine cronologică:
+          1 = cea mai veche ... 5 = cea mai nouă.
+        </div>
+<div class="order-list" id="orderList"></div>
+<div class="action-row">
+<button class="game-btn js-action" data-action="checkOrderGame">Verifică</button>
+<button class="game-btn js-action" data-action="startOrderGame">Refă</button>
+</div>
+<div class="result-box hidden" id="orderResult"></div>
+</div>
+<div class="hidden" id="termGame">
+<div class="play-title">Puzzle: termen - definiție</div>
+<div class="play-subtitle">Alege definiția corectă pentru fiecare termen muzical.</div>
+<div class="term-grid" id="termGrid"></div>
+<div class="action-row">
+<button class="game-btn js-action" data-action="checkTermGame">Verifică</button>
+<button class="game-btn js-action" data-action="startTermGame">Refă</button>
+</div>
+<div class="result-box hidden" id="termResult"></div>
+</div>
+<div class="hidden" id="oddGame">
+<div class="play-title">Găsește intrusul</div>
+<div class="play-subtitle">La fiecare rundă primești 5 seturi. Alege varianta care nu aparține grupului.</div>
+<div class="score-line" id="oddStatus">Setul 1 din 5</div>
+<div class="score-line" id="oddScore">Scor: 0</div>
+<div class="quiz-question" id="oddQuestion"></div>
+<div class="quiz-options" id="oddOptions"></div>
+<div class="result-box hidden" id="oddResult"></div>
+</div>
+<div class="hidden" id="hangmanGame">
+<div class="play-title">Spânzurătoarea muzicală</div>
+<div class="play-subtitle">Ghiciește cuvântul înainte să rămâi fără încercări.</div>
+<div class="score-line" id="hangmanStatus">Încercări rămase: 6</div>
+<div class="small-note" id="hangmanHint"></div>
+<div class="hangman-word" id="hangmanWord"></div>
+<div class="letters-grid" id="hangmanLetters"></div>
+<div class="result-box hidden" id="hangmanResult"></div>
+<div class="action-row">
+<button class="game-btn js-action" data-action="startHangmanGame">Cuvânt nou</button>
+</div>
+</div>
+<div class="hidden" id="mistakeGame">
+<div class="play-title">Vânătoare de greșeli</div>
+<div class="play-subtitle">Citește textul și alege propoziția greșită dintre variante.</div>
+<div class="score-line" id="mistakeStatus">Textul 1 din 5</div>
+<div class="score-line" id="mistakeScore">Scor: 0</div>
+<div class="mistake-text" id="mistakeText"></div>
+<div class="mistake-options" id="mistakeOptions"></div>
+<div class="result-box hidden" id="mistakeResult"></div>
+</div>
+<div class="hidden" id="levelGame">
+<div class="play-title">Niveluri</div>
+<div class="play-subtitle">Alege un nivel și pornește o rundă de 5 întrebări ușoare.</div>
+<div id="levelMenu">
+<div class="level-grid">
+<div class="level-card"><div class="game-title">Ușor</div><div class="game-desc">Istorie, teorie și termeni foarte de bază.</div><button class="game-btn js-action" data-action="startLevelGame" data-arg="usor">Pornește</button></div>
+<div class="level-card"><div class="game-title">Mediu</div><div class="game-desc">Noțiuni simple, dar puțin mai amestecate.</div><button class="game-btn js-action" data-action="startLevelGame" data-arg="mediu">Pornește</button></div>
+<div class="level-card"><div class="game-title">Greu</div><div class="game-desc">Întrebări tot accesibile, dar mai atente la detalii.</div><button class="game-btn js-action" data-action="startLevelGame" data-arg="greu">Pornește</button></div>
+<div class="level-card"><div class="game-title">Titularizare</div><div class="game-desc">Variantă calmă, dar orientată direct pe materie.</div><button class="game-btn js-action" data-action="startLevelGame" data-arg="titularizare">Pornește</button></div>
+</div>
+</div>
+<div class="hidden" id="levelRound">
+<div class="score-line" id="levelStatus">Întrebarea 1 din 5</div>
+<div class="score-line" id="levelScore">Scor: 0</div>
+<div class="quiz-question" id="levelQuestion"></div>
+<div class="quiz-options" id="levelOptions"></div>
+</div>
+<div class="result-box hidden" id="levelResult"></div>
+</div>
+</div>
+<a class="back-button" href="../index.html">Înapoi Acasă</a>
+</div>
+
+<script src="../app.js"></script><script src="../eye-mode.js"></script>
+</body>
+</html>
